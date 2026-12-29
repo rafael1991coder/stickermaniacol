@@ -59,7 +59,7 @@ footer{background:transparent}
 @media(min-width:1100px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding-inline:max(6%,calc((100vw - 1250px)/2))}.catalog-toolbar{flex-wrap:nowrap}.catalog-toolbar .search{flex-basis:auto}}
 @media(max-width:760px){
  body{padding-bottom:80px}header{padding:8px 5%;gap:0;justify-content:space-between}header .logo>img.brand-logo{width:106px;max-height:70px}
- header nav{order:initial;width:auto;gap:6px 15px}header nav a{font-size:12px;min-height:44px}header nav a:last-child{display:none}
+ header nav{order:3;width:100%;justify-content:space-between;gap:8px;flex-wrap:nowrap}header nav a{font-size:12px;min-height:44px;white-space:nowrap}
  .cart-button{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:16px;z-index:7;background:#073b58;color:#fff;border:1px solid #ffffff80;box-shadow:0 6px 24px #002e4b55;min-height:52px;padding:12px 20px;border-radius:28px}
  .cart-button span{background:#ffcf26;color:#073b58}
  .hero{padding:30px 6%;gap:25px;min-height:0}.hero h1{font-size:clamp(38px,10vw,62px);letter-spacing:-1.8px;margin:14px 0}.hero p{font-size:14px;line-height:1.65;margin:15px 0 22px}.hero .eyebrow{font-size:9px;letter-spacing:1px}.hero .button{font-size:14px;justify-content:space-between}
@@ -83,3 +83,6 @@ header{backdrop-filter:none}
 .detail-art{display:block;position:relative;width:min(100%,360px);height:clamp(180px,32dvh,280px);min-height:0;aspect-ratio:auto;margin:16px auto;overflow:hidden}
 .detail-art>img{padding:12px;object-fit:contain;object-position:center}
 @media(max-width:400px){.detail-art{height:clamp(180px,30dvh,250px)}.product-art>img{padding:10px}}
+
+#catalogo,#materiales,#sorpresa{scroll-margin-top:110px}
+@media(max-width:760px){#catalogo,#materiales,#sorpresa{scroll-margin-top:155px}}
