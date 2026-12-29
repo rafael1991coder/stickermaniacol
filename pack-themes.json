@@ -1,0 +1,402 @@
+[
+  {
+    "packCode": "0001000",
+    "theme": "InuYasha"
+  },
+  {
+    "packCode": "0001001",
+    "theme": "Attack on Titan v2"
+  },
+  {
+    "packCode": "0001002",
+    "theme": "Dragon Ball Z"
+  },
+  {
+    "packCode": "0001003",
+    "theme": "Ranma 1-2 v2"
+  },
+  {
+    "packCode": "0001004",
+    "theme": "Death Note"
+  },
+  {
+    "packCode": "0001005",
+    "theme": "Samurai X"
+  },
+  {
+    "packCode": "0001006",
+    "theme": "Samurai Shodown"
+  },
+  {
+    "packCode": "0001007",
+    "theme": "Doraemon"
+  },
+  {
+    "packCode": "0001008",
+    "theme": "Digimon Adventure"
+  },
+  {
+    "packCode": "0001009",
+    "theme": "Supercampeones v2"
+  },
+  {
+    "packCode": "0001010",
+    "theme": "Real Madrid CR7 v2"
+  },
+  {
+    "packCode": "0001011",
+    "theme": "FC Barcelona Messi"
+  },
+  {
+    "packCode": "0001012",
+    "theme": "Liverpool"
+  },
+  {
+    "packCode": "0001013",
+    "theme": "Bayern Munich"
+  },
+  {
+    "packCode": "0001014",
+    "theme": "Paris Saint-Germain v2"
+  },
+  {
+    "packCode": "0001015",
+    "theme": "Manchester City v2"
+  },
+  {
+    "packCode": "0001016",
+    "theme": "Arsenal v2"
+  },
+  {
+    "packCode": "0001017",
+    "theme": "Atletico de Madrid v2"
+  },
+  {
+    "packCode": "0001018",
+    "theme": "Borussia Dortmund v2"
+  },
+  {
+    "packCode": "0001019",
+    "theme": "Inter de Milan v2"
+  },
+  {
+    "packCode": "0001020",
+    "theme": "Lectura acogedora"
+  },
+  {
+    "packCode": "0001021",
+    "theme": "Clasicos literarios"
+  },
+  {
+    "packCode": "0001022",
+    "theme": "Humor lector"
+  },
+  {
+    "packCode": "0001023",
+    "theme": "Lectura fantastica"
+  },
+  {
+    "packCode": "0001024",
+    "theme": "Misterio y biblioteca"
+  },
+  {
+    "packCode": "0001025",
+    "theme": "Fuerza y pesas"
+  },
+  {
+    "packCode": "0001026",
+    "theme": "Disciplina Gym"
+  },
+  {
+    "packCode": "0001027",
+    "theme": "Humor de gimnasio"
+  },
+  {
+    "packCode": "0001028",
+    "theme": "Fitness y movimiento"
+  },
+  {
+    "packCode": "0001029",
+    "theme": "Gym lifestyle"
+  },
+  {
+    "packCode": "0001030",
+    "theme": "Charles Darwin"
+  },
+  {
+    "packCode": "0001031",
+    "theme": "Marie Curie"
+  },
+  {
+    "packCode": "0001032",
+    "theme": "Albert Einstein"
+  },
+  {
+    "packCode": "0001033",
+    "theme": "Rosalind Franklin"
+  },
+  {
+    "packCode": "0001034",
+    "theme": "Isaac Newton"
+  },
+  {
+    "packCode": "0001035",
+    "theme": "Jane Goodall"
+  },
+  {
+    "packCode": "0001036",
+    "theme": "Gregor Mendel"
+  },
+  {
+    "packCode": "0001037",
+    "theme": "Ada Lovelace"
+  },
+  {
+    "packCode": "0001038",
+    "theme": "Louis Pasteur"
+  },
+  {
+    "packCode": "0001039",
+    "theme": "Barbara McClintock"
+  },
+  {
+    "packCode": "0001040",
+    "theme": "Gabriel Garcia Marquez"
+  },
+  {
+    "packCode": "0001041",
+    "theme": "Jane Austen"
+  },
+  {
+    "packCode": "0001042",
+    "theme": "Miguel de Cervantes"
+  },
+  {
+    "packCode": "0001043",
+    "theme": "Mary Shelley"
+  },
+  {
+    "packCode": "0001044",
+    "theme": "William Shakespeare"
+  },
+  {
+    "packCode": "0001045",
+    "theme": "Agatha Christie"
+  },
+  {
+    "packCode": "0001046",
+    "theme": "Edgar Allan Poe"
+  },
+  {
+    "packCode": "0001047",
+    "theme": "Virginia Woolf"
+  },
+  {
+    "packCode": "0001048",
+    "theme": "Jorge Luis Borges"
+  },
+  {
+    "packCode": "0001049",
+    "theme": "Isabel Allende"
+  },
+  {
+    "packCode": "0001050",
+    "theme": "Tiempos modernos"
+  },
+  {
+    "packCode": "0001051",
+    "theme": "El mago de Oz"
+  },
+  {
+    "packCode": "0001052",
+    "theme": "Casablanca"
+  },
+  {
+    "packCode": "0001053",
+    "theme": "Psicosis"
+  },
+  {
+    "packCode": "0001054",
+    "theme": "2001 Odisea del espacio"
+  },
+  {
+    "packCode": "0001055",
+    "theme": "El padrino"
+  },
+  {
+    "packCode": "0001056",
+    "theme": "Tiburon"
+  },
+  {
+    "packCode": "0001057",
+    "theme": "Titanic"
+  },
+  {
+    "packCode": "0001058",
+    "theme": "Metropolis"
+  },
+  {
+    "packCode": "0001059",
+    "theme": "Jurassic Park"
+  },
+  {
+    "packCode": "0001060",
+    "theme": "Motociclistas"
+  },
+  {
+    "packCode": "0001061",
+    "theme": "Michis y memes"
+  },
+  {
+    "packCode": "0001062",
+    "theme": "Amantes de los perros"
+  },
+  {
+    "packCode": "0001063",
+    "theme": "Gamer"
+  },
+  {
+    "packCode": "0001064",
+    "theme": "Rock clasico"
+  },
+  {
+    "packCode": "0001065",
+    "theme": "Fe cristiana"
+  },
+  {
+    "packCode": "0001066",
+    "theme": "Orgullo colombiano"
+  },
+  {
+    "packCode": "0001067",
+    "theme": "Pasion Seleccion Colombia"
+  },
+  {
+    "packCode": "0001068",
+    "theme": "Vallenato"
+  },
+  {
+    "packCode": "0001069",
+    "theme": "Regreso a clases"
+  },
+  {
+    "packCode": "0001070",
+    "theme": "Atletico Nacional"
+  },
+  {
+    "packCode": "0001071",
+    "theme": "Millonarios FC"
+  },
+  {
+    "packCode": "0001072",
+    "theme": "America de Cali"
+  },
+  {
+    "packCode": "0001073",
+    "theme": "Junior de Barranquilla"
+  },
+  {
+    "packCode": "0001074",
+    "theme": "Independiente Santa Fe"
+  },
+  {
+    "packCode": "0001075",
+    "theme": "Deportivo Cali"
+  },
+  {
+    "packCode": "0001076",
+    "theme": "Independiente Medellin"
+  },
+  {
+    "packCode": "0001077",
+    "theme": "Once Caldas"
+  },
+  {
+    "packCode": "0001078",
+    "theme": "Deportes Tolima"
+  },
+  {
+    "packCode": "0001079",
+    "theme": "Atletico Bucaramanga"
+  },
+  {
+    "packCode": "0001080",
+    "theme": "Plant lover"
+  },
+  {
+    "packCode": "0001081",
+    "theme": "Amantes de los animales silvestres"
+  },
+  {
+    "packCode": "0001082",
+    "theme": "Motos aventura"
+  },
+  {
+    "packCode": "0001083",
+    "theme": "Carros y tuning"
+  },
+  {
+    "packCode": "0001084",
+    "theme": "Cafe y barismo"
+  },
+  {
+    "packCode": "0001085",
+    "theme": "Viajeros y camping"
+  },
+  {
+    "packCode": "0001086",
+    "theme": "Ciclismo colombiano"
+  },
+  {
+    "packCode": "0001087",
+    "theme": "Docentes con vocacion"
+  },
+  {
+    "packCode": "0001088",
+    "theme": "Amantes de la cocina"
+  },
+  {
+    "packCode": "0001089",
+    "theme": "Astronomia y cosmos"
+  },
+  {
+    "packCode": "0001090",
+    "theme": "Medicina"
+  },
+  {
+    "packCode": "0001091",
+    "theme": "Enfermeria"
+  },
+  {
+    "packCode": "0001092",
+    "theme": "Odontologia"
+  },
+  {
+    "packCode": "0001093",
+    "theme": "Veterinaria"
+  },
+  {
+    "packCode": "0001094",
+    "theme": "Psicologia"
+  },
+  {
+    "packCode": "0001095",
+    "theme": "Derecho y abogados"
+  },
+  {
+    "packCode": "0001096",
+    "theme": "Ingenieria"
+  },
+  {
+    "packCode": "0001097",
+    "theme": "Contabilidad"
+  },
+  {
+    "packCode": "0001098",
+    "theme": "Belleza y estilismo"
+  },
+  {
+    "packCode": "0001099",
+    "theme": "Mecanica automotriz"
+  }
+]

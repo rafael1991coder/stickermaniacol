@@ -105,3 +105,15 @@ header{background:#f7f2ff}.hero{background:radial-gradient(ellipse at 90% 45%,#e
 .login-submit{width:100%;margin-top:12px}.login-card .login-status{padding:14px;background:#f1e8fb;border-radius:8px;font-size:13px;margin-top:22px}.login-back{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:#66418b}
 @media(max-width:400px){.login-main{padding:28px 5%}.login-card{padding:24px 20px}.login-card h1{font-size:25px}}
 .access-help{margin:20px 0;font-size:13px;line-height:1.7;color:var(--muted)}.access-help summary{cursor:pointer;color:var(--ink);min-height:44px;padding-block:10px;font-weight:600}
+
+/* Cotización: celular primero, campos de destino sin persistencia. */
+.quote-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:0 16px}
+#cart input,#cart select,#cart textarea{font-size:16px;width:100%;min-height:48px}
+#checkout{white-space:normal;line-height:1.5;justify-content:center}
+button:focus-visible,a:focus-visible{outline:3px solid #8070b6;outline-offset:3px}
+@media(min-width:600px){.quote-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#cart{width:calc(100% - 16px);padding:20px 16px;padding-bottom:max(20px,env(safe-area-inset-bottom))}#cart .dialog-heading h2{font-size:25px}}
+
+.category-browser{margin-top:26px}.category-browser h3{font-size:20px;margin:0}.category-browser>.muted{margin:8px 0 14px}.category-menu{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 14px;scroll-snap-type:x proximity}.category-menu button{flex:0 0 auto;scroll-snap-align:start;border:1px solid #cdb9dc;border-radius:24px;padding:10px 16px;background:#fffcff;color:var(--ink);font-size:14px;min-height:48px}.category-menu button[aria-pressed="true"]{background:#66418b;border-color:#66418b;color:white}.category-menu small{margin-left:5px;font-size:12px}.category-menu button:disabled{opacity:.5}.category-browser .field{max-width:400px}.results-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;font-size:13px}.results-summary button{background:none;border:0;text-decoration:underline;color:#66418b;padding:8px}.catalog-toolbar .search{flex:1;min-width:180px}.catalog-toolbar .search input{width:100%}@media(min-width:1000px){.category-menu{flex-wrap:wrap;overflow:visible}}
+
+.logo>img.brand-logo{width:150px;height:auto;max-height:100px;border-radius:0;object-fit:contain}@media(max-width:760px){.logo>img.brand-logo{width:124px;max-height:84px}header{gap:10px;padding-block:12px}}

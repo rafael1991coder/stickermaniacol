@@ -1,6 +1,7 @@
 'use strict';
 const MATERIALS = { holografico: 'Holográfico', papel: 'Papel', plastico: 'Plástico blanco' };
 const KEY = 'stickermania.catalog.v1', CART_KEY = 'stickermania.cart.v1';
+const WHATSAPP_NUMBER = '573126611414';
 const money = n => new Intl.NumberFormat('es-CO', { style:'currency', currency:'COP', maximumFractionDigits:0 }).format(n);
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -16,7 +17,7 @@ const samples = [
  ['Corazón creativo','Para quienes hacen todo con corazón.','♡','#ede0e9'],
  ['Un toque de magia','Haz extraordinarias las cosas pequeñas.','✳','#e0e9e4']
 ].map(([name,description,symbol,color],i)=>({id:`demo-${i}`,name,description,symbol,color,image:'',demo:true,prices:{holografico:5000,papel:2500,plastico:3500}}));
-let products = [], cart = [], filter = 'all', editing = null, toastTimer;
+let products = [], cart = [], filter = 'all', category = 'all', collection = 'all', editing = null, toastTimer;
 function toast(message) { $('#toast').textContent=message; $('#toast').classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2800); }
 function validateProduct(p, allowDemo=false) {
  if (!p || typeof p !== 'object') throw new Error('Cada sticker debe ser un objeto.');
@@ -30,6 +31,8 @@ function validateProduct(p, allowDemo=false) {
  }
  if (!Object.keys(prices).length) throw new Error('Indica el precio de al menos un material.');
  const result={id:typeof p.id==='string'&&p.id?p.id:uid(),name,description,image,prices};
+ for(const key of ['category','theme','packCode'])if(typeof p[key]==='string')result[key]=p[key].slice(0,120);
+ if(Array.isArray(p.tags))result.tags=p.tags.filter(t=>typeof t==='string').slice(0,30).map(t=>t.slice(0,80));
  if(allowDemo && p.demo) Object.assign(result,{demo:true,symbol:String(p.symbol||'✦'),color:/^#[0-9a-f]{6}$/i.test(p.color)?p.color:'#e8e5df'});
  return result;
 }
@@ -42,9 +45,19 @@ function validateCatalog(data,allowDemo=false) {
 function persist(next) { localStorage.setItem(KEY,JSON.stringify(next)); products=next; }
 function imageMarkup(p) { return p.demo?`<span class="sample">${esc(p.symbol)}</span>`:`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer">`; }
 function handleImageErrors(root) { root.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{const fallback=document.createElement('span');fallback.textContent='Imagen no disponible';fallback.className='muted';img.replaceWith(fallback);},{once:true})); }
+const searchText = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es');
+function renderCategoryMenu() {
+ const options=[{id:'all',name:'Todos',icon:'✦'},...CATEGORIES];
+ $('#category-menu').innerHTML=options.map(c=>{const count=products.filter(p=>c.id==='all'||productCategory(p)===c.id).length;return `<button type="button" data-category="${c.id}" aria-pressed="${category===c.id}" ${!count&&c.id!=='all'?'disabled':''}><span aria-hidden="true">${c.icon}</span> ${esc(c.name)} <small>${count}</small></button>`;}).join('');
+ const themes=[...new Set(products.filter(p=>category==='all'||productCategory(p)===category).map(p=>p.theme).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+ $('#collection').innerHTML='<option value="all">Todas las colecciones</option>'+themes.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
+ $('#collection').value=themes.includes(collection)?collection:'all';collection=$('#collection').value;
+ $('#collection-field').hidden=!themes.length;
+}
 function renderProducts() {
- const query=$('#search').value.trim().toLocaleLowerCase('es');
- const shown=products.filter(p=>(filter==='all'||p.prices[filter])&&`${p.name} ${p.description}`.toLocaleLowerCase('es').includes(query));
+ const query=searchText($('#search').value.trim());
+ const shown=products.filter(p=>(category==='all'||productCategory(p)===category)&&(collection==='all'||p.theme===collection)&&(filter==='all'||p.prices[filter])&&searchText(`${p.name} ${p.description} ${p.theme||''} ${(p.tags||[]).join(' ')}`).includes(query));
+ $('#results-count').textContent=`${shown.length} ${shown.length===1?'diseño disponible':'diseños disponibles'}`;
  $('#products').innerHTML=shown.map(p=>{const keys=Object.keys(MATERIALS).filter(k=>p.prices[k]);const selected=filter==='all'?keys[0]:filter;
  return `<article class="product" data-id="${esc(p.id)}"><div class="product-art" style="background:${p.demo?p.color:'#eeede6'}">${imageMarkup(p)}<span class="tag">${p.demo?'COLECCIÓN DE MUESTRA':'HECHO PARA TI'}</span></div><h3><button class="product-detail-link" data-details="${esc(p.id)}">${esc(p.name)} ↗</button></h3><p>${esc(p.description)}</p><select aria-label="Material de ${esc(p.name)}">${keys.map(k=>`<option value="${k}" ${k===selected?'selected':''}>${MATERIALS[k]}</option>`).join('')}</select><div class="product-bottom"><strong>${money(p.prices[selected])}</strong><button class="add" aria-label="Agregar ${esc(p.name)} a la bolsa">+</button></div></article>`;}).join('');
  $('#empty').hidden=!!shown.length; $('#demo-note').hidden=!products.some(p=>p.demo); handleImageErrors($('#products'));
@@ -57,24 +70,36 @@ function renderCart() {
  $('#cart-total').textContent=money(cart.reduce((n,r)=>n+products.find(p=>p.id===r.id).prices[r.material]*r.quantity,0)); $('#checkout').disabled=!cart.length;
 }
 function checkoutMessage() {
- const lines=['¡Hola, StickerManiaCol! ✦ Quiero hacer este pedido:',''];
- if($('#customer-name').value.trim()) lines.push(`Nombre: ${$('#customer-name').value.trim()}`,'');
+ const lines=['¡Hola, StickerManiaCol! Quiero solicitar esta cotización estimada:',''];
+ lines.push(`Nombre: ${$('#customer-name').value.trim()}`,`Contacto: ${$('#customer-contact').value.trim()}`,`Destino: ${$('#customer-city').value.trim()}, ${$('#customer-department').value.trim()}`,`Transportadora preferida: ${$('#customer-carrier').value}`,'');
  let total=0;
  for(const r of cart){const p=products.find(p=>p.id===r.id);const subtotal=p.prices[r.material]*r.quantity;total+=subtotal;lines.push(`• ${p.name} | ${MATERIALS[r.material]} | Cantidad: ${r.quantity} | ${money(p.prices[r.material])} c/u | Subtotal: ${money(subtotal)}`);}
- lines.push('',`Total de productos: ${money(total)}`,'Envío, disponibilidad y pago por confirmar.');
+ lines.push('',`Total estimado de stickers: ${money(total)}`, 'Flete no incluido. El valor y la disponibilidad se confirman por WhatsApp.', 'Los stickers se pagan antes del envío mediante transferencia.', 'El flete se paga al recibir, sujeto a cobertura y servicio de la transportadora.');
+ if(cart.some(r=>products.find(p=>p.id===r.id)?.demo)) lines.push('ATENCIÓN: esta solicitud incluye diseños y precios de muestra; no constituye una oferta definitiva.');
  if($('#order-notes').value.trim()) lines.push('',`Notas: ${$('#order-notes').value.trim()}`);
  return lines.join('\n');
 }
 function setupStore() {
  try{const stored=JSON.parse(localStorage.getItem(CART_KEY)||'[]');cart=Array.isArray(stored)?stored.filter(r=>r&&typeof r.id==='string'&&Object.hasOwn(MATERIALS,r.material)):[];}catch{cart=[];}
- renderProducts();renderCart(); $('#year').textContent=new Date().getFullYear();
+ renderCategoryMenu();renderProducts();renderCart(); $('#year').textContent=new Date().getFullYear();
+ $('#category-menu').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;category=b.dataset.category;collection='all';renderCategoryMenu();renderProducts();$('#category-menu').querySelector(`[data-category="${category}"]`).focus({preventScroll:true});});
+ $('#collection').addEventListener('change',e=>{collection=e.target.value;renderProducts();});
+ $('#clear-filters').addEventListener('click',()=>{category='all';collection='all';filter='all';$('#search').value='';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));renderCategoryMenu();renderProducts();});
  $('#search').addEventListener('input',renderProducts);
  document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderProducts();}));
  $('#products').addEventListener('change',e=>{if(e.target.matches('select')){const p=products.find(p=>p.id===e.target.closest('article').dataset.id);e.target.closest('article').querySelector('strong').textContent=money(p.prices[e.target.value]);}});
  $('#products').addEventListener('click',e=>{if(!e.target.closest('.add'))return;const card=e.target.closest('article');const id=card.dataset.id,material=card.querySelector('select').value;const existing=cart.find(r=>r.id===id&&r.material===material);if(existing){existing.quantity=Math.min(999,existing.quantity+1);}else cart.push({id,material,quantity:1});renderCart();toast('Un poquito más de onda en tu bolsa ✦');});
  $('#cart-open').addEventListener('click',()=>$('#cart').showModal());$('#cart-close').addEventListener('click',()=>$('#cart').close());
  $('#cart-items').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const i=Number(b.dataset.index),r=cart[i];if(!r)return;if(b.dataset.action==='remove'||b.dataset.action==='minus'&&r.quantity===1)cart.splice(i,1);else r.quantity=Math.max(1,Math.min(999,r.quantity+(b.dataset.action==='plus'?1:-1)));renderCart();});
- $('#checkout').addEventListener('click',()=>{if(!cart.length)return;const url=`https://wa.me/573126611414?text=${encodeURIComponent(checkoutMessage())}`;window.open(url,'_blank','noopener,noreferrer');});
+ $('#checkout').addEventListener('click',()=>{
+  if(!cart.length)return;
+  for(const field of document.querySelectorAll('#cart [required]')) {
+   if(!field.value.trim())field.setCustomValidity('Completa este dato para preparar tu cotización.');else field.setCustomValidity('');
+   if(!field.reportValidity()){field.focus();return;}
+  }
+  const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(checkoutMessage())}`;
+  window.open(url,'_blank','noopener,noreferrer');
+ });
 }
 function resetForm() {editing=null;$('#product-form').reset();$('#form-title').textContent='Agregar un sticker';$('#cancel-edit').hidden=true;$('#form-error').textContent='';}
 function renderAdmin() {
