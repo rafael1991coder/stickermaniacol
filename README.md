@@ -62,3 +62,5 @@ El cliente abre su WhatsApp con la cotización dirigida al **+57 312 661 1414**,
 Stickers prepagados por transferencia. Flete no incluido y pagadero al recibir, sujeto a cobertura y servicio de Servientrega, Inter Rapidísimo o Envía. La cotización final está sujeta a confirmación.
 
 Solo se guardan en el navegador productos, medidas y el plan del carrito. Nombre, teléfono, ciudad, departamento y notas no se guardan ni se transmiten a un servidor de la tienda; se incluyen en el enlace de WhatsApp cuando el cliente lo solicita.
+
+La galería mezcla todos los diseños con una semilla que cambia cada hora. Al abrir o recargar la tienda se toma la mezcla de la hora actual; durante esa visita se conserva el orden para que «Ver más» no repita ni omita diseños. La búsqueda y los filtros respetan esa misma mezcla.

@@ -16,3 +16,14 @@ vm.runInContext('saveCart()',context);
 assert.equal(stored.length,1);
 for(const value of Object.values(fields).map(f=>f.value))assert(!stored[0][1].includes(value),'No persistir información personal o notas.');
 console.log('OK: resumen completo por WhatsApp y carrito sin datos personales.');
+
+const catalog=JSON.parse(fs.readFileSync(path.join(__dirname,'catalog.json'),'utf8'));
+context.mixInput=catalog;
+const mix=now=>Array.from(vm.runInContext(`hourlyCatalog(mixInput,${now}).map(p=>p.id)`,context));
+const first=mix(360000000),sameHour=mix(363599999),nextHour=mix(363600000);
+assert.deepEqual(first,sameHour,'Mantener la mezcla dentro de la misma hora.');
+assert.notDeepEqual(first,nextHour,'Cambiar de mezcla al pasar la hora.');
+assert.deepEqual([...first].sort(),catalog.map(p=>p.id).sort(),'No perder ni duplicar diseños.');
+assert(new Set(first.slice(0,48).map(id=>id.split('-')[0])).size>15,'Mezclar colecciones en la primera pantalla.');
+assert.equal(catalog[0].id,context.mixInput[0].id);
+console.log('OK: mezcla horaria estable, variedad de colecciones y catálogo completo.');
