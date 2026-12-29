@@ -86,3 +86,5 @@ header{backdrop-filter:none}
 
 #catalogo,#materiales,#sorpresa{scroll-margin-top:110px}
 @media(max-width:760px){#catalogo,#materiales,#sorpresa{scroll-margin-top:90px}}
+
+#cart-continue{width:100%;justify-content:center;min-height:46px;margin:12px 0 18px;background:#fff6ce;border-color:#e3bd37;color:var(--ink)}
