@@ -1,0 +1,2 @@
+Método: herramienta integrada image_gen; captura aportada por el propietario.
+Prompt: reconstruir fielmente Sticker / ManiaCol, azul y amarillo, borde blanco y esquina despegada; mejorar nitidez; quitar el fondo morado y generar transparencia alfa. Segunda pasada: limpiar contorno exterior conservando texto y composición.
