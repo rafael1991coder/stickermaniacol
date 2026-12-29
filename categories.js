@@ -11,6 +11,7 @@ const CATEGORIES = [
 function categoryForPack(value) {
  const code=Number(value);
  if(!Number.isInteger(code)||code<1000||code>1099)return 'creativos';
+ if(code===1006)return 'gaming';
  if(code<=1009)return 'anime';
  if(code<=1019 || code===1067 || (code>=1070&&code<=1079))return 'futbol';
  if(code<=1024 || (code>=1040&&code<=1049))return 'lectura';

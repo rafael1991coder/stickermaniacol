@@ -74,3 +74,12 @@ footer{background:transparent}
 /* Evitar que el encabezado cambie la referencia del carrito fijo en celular. */
 header{backdrop-filter:none}
 
+
+.art-button{width:100%;border:0;cursor:pointer}.art-button img{display:block;max-height:100%;object-fit:contain}.collection-label{margin:12px 0 0!important;color:#526777;font-size:11px!important}.quote-card{width:100%;border-radius:12px;justify-content:center;min-height:46px;padding:10px}.measure-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.quote-preview{background:#edf6fa;border:1px solid #cde1ed;border-radius:14px;padding:14px;font-size:14px;line-height:1.7}.quote-preview p{margin:5px 0}.effective-size strong{display:block;font-size:23px;color:#073b58}.subtotal-label{display:block;font-size:10px!important;font-weight:400;margin-top:6px}.quote-breakdown{border-bottom:1px solid var(--line);padding-bottom:12px;font-size:13px;line-height:1.65}#detail-add{width:100%;justify-content:center}#load-more{margin:28px auto 0}#load-more:not([hidden]){display:flex}.detail-art{height:220px;aspect-ratio:auto}.detail-art img{width:100%;height:100%;object-fit:contain}#quote-error:not(:empty){padding:12px;background:#fff2ef;border-radius:10px;font-size:14px;line-height:1.5}#size-help{font-size:13px;line-height:1.6}.cart-row strong{white-space:nowrap}#collection{font-size:16px;min-height:46px}@media(max-width:400px){.measure-grid{gap:10px}.cart-row>div{min-width:0}.cart-row{flex-direction:column}.cart-row>strong{align-self:flex-end}.detail-art{height:180px}}
+
+/* El contenedor define el espacio; la imagen completa se ajusta dentro. */
+.product-art,.surprise-preview{position:relative;min-width:0;min-height:0}
+.product-art>img,.surprise-preview>img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;box-sizing:border-box;object-fit:contain;object-position:center;padding:14px}
+.detail-art{display:block;position:relative;width:min(100%,360px);height:clamp(180px,32dvh,280px);min-height:0;aspect-ratio:auto;margin:16px auto;overflow:hidden}
+.detail-art>img{padding:12px;object-fit:contain;object-position:center}
+@media(max-width:400px){.detail-art{height:clamp(180px,30dvh,250px)}.product-art>img{padding:10px}}

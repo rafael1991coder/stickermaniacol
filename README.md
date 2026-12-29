@@ -1,59 +1,64 @@
-# StickerManiaCol — primer borrador
+# Sticker ManiaCol
 
-Tienda estática en español, adaptable a celulares y lista para GitHub Pages. No requiere instalación ni compilación.
+Catálogo estático de stickers físicos, optimizado para celulares y adaptable a PC. Sitio: https://rafael1991coder.github.io/stickermaniacol/
 
-Sitio publicado: https://rafael1991coder.github.io/stickermaniacol/
+## Desarrollo y publicación
 
-## Abrir localmente
+No requiere dependencias adicionales ni servidor de producción. Ejecutar `npm start` para la vista local en http://localhost:4173 y `npm test` antes de publicar. GitHub Pages sirve los archivos estáticos de la raíz de la rama configurada.
 
-Con Node.js instalado, ejecuta `node server.cjs` y abre http://localhost:4173. Tienda: `/index.html`. Administración: `/admin.html`.
+`catalog.json` contiene una entrada por diseño, con código estable, colección, proporción medida y preview WebP. `categories.js` organiza los temas. Las imágenes públicas son previews de hasta 480 px con marca de agua; los originales y recortes de alta calidad se conservan fuera del repositorio. No subir PDF, hojas A4 originales ni credenciales. Se excluyen los recortes cortados, dudosos o que muestran varios stickers juntos. El registro de descartes permanece fuera del repositorio.
 
-## Funciones
+No hay panel administrativo para gestionar el catálogo. Los diseños nuevos se incorporan mediante Codex y se publican junto con su catálogo actualizado.
 
-- Logo y favicon con el mismo símbolo de sticker, generados con IA; fuentes del arte en assets/logo-prompt.txt.
-- Selector aleatorio de todo el catálogo: animación de aproximadamente cuatro segundos, ganador equiprobable, detalles, selección de material y agregado al carrito. Respeta la preferencia de movimiento reducido.
+## Parámetros económicos
 
-- Búsqueda de diseños y filtros por material.
-- Precios independientes para holográfico, papel y plástico blanco, en COP.
-- Bolsa con cantidades, materiales, notas y total; abre WhatsApp al **+57 312 661 1414** con el resumen. El visitante envía el mensaje desde WhatsApp.
-- Administración separada: alta, edición y eliminación, enlaces HTTPS de imágenes, carga por múltiples enlaces, tabla editable y CSV.
-- Importación y exportación del catálogo JSON. Los materiales sin precio no se ofrecen.
-- Datos de muestra claramente identificados. Reemplázalos por diseños y precios reales antes del lanzamiento.
+Todos los valores editables están centralizados en `pricing-config.js`; `quote-engine.js` contiene únicamente el cálculo reutilizable. Valores vigentes: A4 física 21 × 29,7 cm; área útil provisional 20 × 28,7 cm; separación 0,2 cm; sobrante aprovechable mínimo 5 × 5 cm.
 
-## Publicar en GitHub Pages
+| Material | Papel por A4 | Valor comercial por A4 |
+|---|---:|---:|
+| Adhesivo normal | 500 COP | 8.000 COP |
+| Resistente al agua | 2.000 COP | 12.000 COP |
+| Holográfico | 2.000 COP | 12.000 COP |
 
-1. Sube `index.html`, `admin.html`, `styles.css`, `app.js`, `surprise.js`, `catalog.json`, `.nojekyll` y la carpeta `assets/` a un repositorio.
-2. En Settings → Pages, selecciona Deploy from a branch y la carpeta raíz de tu rama.
-3. En la administración, elimina los ejemplos y agrega tus diseños. Exporta el catálogo.
-4. Reemplaza `catalog.json` en el repositorio con el archivo exportado y confirma el cambio. Los visitantes nuevos verán el catálogo publicado.
+Impresión: 800 COP/A4. Recorte manual: 500 COP/unidad. Margen bruto mínimo: 35%. Precio mínimo: **3.000 COP por sticker normal y 4.000 COP por sticker blanco resistente al agua u holográfico**, para cualquier cantidad. Redondeo unitario hacia arriba a múltiplos de 100 COP. Estos parámetros sustituyen la regla anterior que aplicaba el mínimo solo a pedidos unitarios.
 
-Los cambios del administrador se guardan únicamente en localStorage del navegador y origen donde se editaron. **No se sincronizan ni publican automáticamente.** Ese navegador seguirá mostrando su catálogo local hasta usar “Volver al catálogo publicado”. No borres sus datos sin exportar un respaldo. El archivo inicial incluye ocho ejemplos; un catálogo publicado vacío se mantiene vacío.
+## Fórmula comercial
 
-`admin.html` es una interfaz local sin autenticación. No contiene claves, datos privados ni acceso de escritura al repositorio. No equivale a un panel administrativo protegido. Para una tienda final con edición centralizada, hace falta integrar autenticación y una base de datos o servicio de catálogo. No pongas tokens ni contraseñas en estos archivos.
+1. Ajustar las dimensiones solicitadas conservando la proporción. Las medidas son límites y la ficha muestra el ancho y alto efectivos. Rechazar tamaños que no caben en A4, ni siquiera girándolos.
+2. Estimar el rendimiento **r** con acomodo rectangular real y giros de 90°, probando tres estrategias de ocupación. No se obtiene dividiendo áreas. Se usa el mejor acomodo encontrado, sin garantía de óptimo.
+3. Precio comercial unitario = máximo del mínimo de su material y valor comercial de la hoja / r.
+4. Precio por margen = ((papel + impresión) / r + recorte) / (1 - margen).
+5. Precio base unitario = redondear hacia arriba a 100 el máximo del mínimo, precio comercial y precio por margen.
 
-Las imágenes deben ser URLs HTTPS públicas y directas. Su disponibilidad depende de su proveedor. No se cargan los archivos de imagen al catálogo; solo se guardan URLs. Las imágenes se cargan de forma diferida. Las tipografías usan Google Fonts con fuentes de sistema como respaldo.
+| Rendimiento | Normal por unidad | Resistente / holográfico por unidad |
+|---|---:|---:|
+| 4 o más | 3.000 | 4.000 |
+| 3 | 3.000 | 4.000 |
+| 2 | 4.000 | 6.000 |
+| 1 | 8.000 | 12.000 |
 
-## CSV de carga masiva
+La tabla corresponde a los parámetros vigentes; si cambian los costos, el control del margen puede elevar esos valores.
 
-Usa UTF-8, delimitador coma y encabezado exacto:
+## Consumo y sobrantes del pedido
 
-```csv
-nombre,imagen,descripcion,holografico,papel,plastico
-Flor,https://ejemplo.com/flor.png,Una flor para tu agenda,5000,2500,3500
-Rayo,https://ejemplo.com/rayo.png,Energía bonita,5500,,4000
-```
+El carrito se distribuye por material en hojas A4 independientes mediante espacios libres rectangulares. Un sobrante debe admitir al menos el rectángulo configurable de 5 × 5 cm, después de las separaciones. Una franja estrecha no cuenta solo por tener mucha área.
 
-Precios enteros, sin símbolo de moneda ni separadores. Puedes entrecomillar textos con comas. La importación prepara filas para revisar; “Guardar todos” valida el lote completo antes de incorporarlo.
+Las regiones rectangulares aprovechables se recortan al área física útil y se calcula su **unión geométrica**, para no sumar dos veces las zonas superpuestas. Fracción imputable de una hoja = 1 - área recuperable / área útil. Si no queda un rectángulo aprovechable, la fracción es 1: hoja completamente consumida. Si la geometría supera el límite configurable de complejidad, el cálculo conservador imputa la hoja completa.
 
-## Comprobación
+Costo imputable por material = suma de fracciones × (papel + impresión) + unidades × recorte. El subtotal requerido cubre simultáneamente la suma de tarifas base, el mínimo por unidad de su material, el valor comercial de las fracciones consumidas —incluidas todas las hojas completas— y costo imputable / (1 - margen). El ajuste se distribuye proporcionalmente entre las tarifas base y se redondea cada precio unitario hacia arriba a 100. Subtotal de producto = cantidad × precio unitario; total = suma de subtotales. Papel e impresión se imputan una sola vez por hoja y fracción.
 
-`node --check app.js` y `node tests.cjs` verifican sintaxis, validación del catálogo e importación CSV. No hay pagos en línea; envío, existencias y pago se confirman por WhatsApp.
+Al agregar unidades se conservan las posiciones válidas anteriores y se aplica un piso del subtotal anterior de ese material, con la misma versión económica, para que el total no disminuya. Editar medidas, retirar unidades o eliminar diseños puede recalcular el acomodo. El resultado sigue siendo una cotización aproximada, pendiente de confirmar físicamente.
 
+## Reutilizar en el APK Cotizador Sticker Maniacol
 
-## Acceso administrativo privado
+Cargar `pricing-config.js` antes de `quote-engine.js`. Ambos funcionan en navegador/WebView sin DOM y en Node con CommonJS. API principal: `StickerQuote.quote(rows, previousQuote)` o `require('./quote-engine.js').quote(rows, previousQuote)`.
 
-admin.html enlaza a la aplicación de Google Apps Script, restringida a la cuenta personal del propietario. Allí se comprueban el usuario y la contraseña antes de entregar el panel. El verificador se guarda en un archivo privado de Drive; no hay credenciales ni verificadores en este repositorio. Diez intentos fallidos bloquean el acceso durante quince minutos.
+Cada línea requiere `id`, `aspectRatio`, `requestedWidth`, `requestedHeight`, `quantity` y `material` (papel/resistente/holografico). La salida incluye medidas efectivas, rendimiento, precio unitario, subtotal por producto, total, distribución de hojas y datos internos para verificar rentabilidad. La interfaz comercial muestra únicamente precios, cantidades, medidas; no muestra hojas consumidas, costos ni márgenes internos. Mantener `previousQuote` al agregar unidades para conservar la monotonicidad.
 
-Al recargar o usar Cerrar sesión se vuelve a pedir el usuario y la contraseña. El catálogo conserva el flujo de edición local, exportación y publicación manual del JSON; autenticarse no sincroniza automáticamente los cambios con GitHub.
+## WhatsApp y envío
 
-Si Google muestra un error antes del formulario, abre el acceso en una ventana privada con únicamente la cuenta personal del propietario. Apps Script no admite varias cuentas de Google simultáneas. La página de acceso muestra esta ayuda antes de abrir el servicio.
+El cliente abre su WhatsApp con la cotización dirigida al **+57 312 661 1414**, la revisa y pulsa Enviar desde su cuenta. La página no envía mensajes ni cobra automáticamente. El mensaje incluye códigos, diseños, medidas solicitadas y efectivas, materiales, cantidades, precios unitarios, subtotales, total, contacto, destino y transportadora.
+
+Stickers prepagados por transferencia. Flete no incluido y pagadero al recibir, sujeto a cobertura y servicio de Servientrega, Inter Rapidísimo o Envía. La cotización final está sujeta a confirmación.
+
+Solo se guardan en el navegador productos, medidas y el plan del carrito. Nombre, teléfono, ciudad, departamento y notas no se guardan ni se transmiten a un servidor de la tienda; se incluyen en el enlace de WhatsApp cuando el cliente lo solicita.
