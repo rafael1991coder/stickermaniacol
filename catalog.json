@@ -15022,5 +15022,185 @@
     "previewWidth": 439,
     "previewHeight": 480,
     "image": "assets/stickers/0001099-08.webp"
+  },
+  {
+    "id": "0001100-01",
+    "name": "Parasyte: The Maxim · Shinichi Izumi con gafas",
+    "composition": false,
+    "theme": "Parasyte: The Maxim",
+    "packCode": "0001100",
+    "category": "anime",
+    "tags": [
+      "Parasyte",
+      "Kiseijuu",
+      "anime",
+      "Shinichi Izumi con gafas"
+    ],
+    "aspectRatio": 0.7011173184357542,
+    "sourceWidth": 251,
+    "sourceHeight": 358,
+    "previewWidth": 251,
+    "previewHeight": 358,
+    "image": "assets/stickers/0001100-01.webp"
+  },
+  {
+    "id": "0001100-02",
+    "name": "Parasyte: The Maxim · Parasyte The Maxim",
+    "composition": false,
+    "theme": "Parasyte: The Maxim",
+    "packCode": "0001100",
+    "category": "anime",
+    "tags": [
+      "Parasyte",
+      "Kiseijuu",
+      "anime",
+      "Parasyte The Maxim"
+    ],
+    "aspectRatio": 2.099056603773585,
+    "sourceWidth": 445,
+    "sourceHeight": 212,
+    "previewWidth": 445,
+    "previewHeight": 212,
+    "image": "assets/stickers/0001100-02.webp"
+  },
+  {
+    "id": "0001100-03",
+    "name": "Parasyte: The Maxim · Migi",
+    "composition": false,
+    "theme": "Parasyte: The Maxim",
+    "packCode": "0001100",
+    "category": "anime",
+    "tags": [
+      "Parasyte",
+      "Kiseijuu",
+      "anime",
+      "Migi"
+    ],
+    "aspectRatio": 0.7483221476510067,
+    "sourceWidth": 223,
+    "sourceHeight": 298,
+    "previewWidth": 223,
+    "previewHeight": 298,
+    "image": "assets/stickers/0001100-03.webp"
+  },
+  {
+    "id": "0001100-04",
+    "name": "Parasyte: The Maxim · Satomi Murano",
+    "composition": false,
+    "theme": "Parasyte: The Maxim",
+    "packCode": "0001100",
+    "category": "anime",
+    "tags": [
+      "Parasyte",
+      "Kiseijuu",
+      "anime",
+      "Satomi Murano"
+    ],
+    "aspectRatio": 0.5652173913043478,
+    "sourceWidth": 247,
+    "sourceHeight": 437,
+    "previewWidth": 247,
+    "previewHeight": 437,
+    "image": "assets/stickers/0001100-04.webp"
+  },
+  {
+    "id": "0001100-05",
+    "name": "Parasyte: The Maxim · Shinichi y Migi",
+    "composition": false,
+    "theme": "Parasyte: The Maxim",
+    "packCode": "0001100",
+    "category": "anime",
+    "tags": [
+      "Parasyte",
+      "Kiseijuu",
+      "anime",
+      "Shinichi y Migi"
+    ],
+    "aspectRatio": 0.8307086614173228,
+    "sourceWidth": 422,
+    "sourceHeight": 508,
+    "previewWidth": 399,
+    "previewHeight": 480,
+    "image": "assets/stickers/0001100-05.webp"
+  },
+  {
+    "id": "0001100-06",
+    "name": "Parasyte: The Maxim · Reiko Tamura",
+    "composition": false,
+    "theme": "Parasyte: The Maxim",
+    "packCode": "0001100",
+    "category": "anime",
+    "tags": [
+      "Parasyte",
+      "Kiseijuu",
+      "anime",
+      "Reiko Tamura"
+    ],
+    "aspectRatio": 0.6839729119638827,
+    "sourceWidth": 303,
+    "sourceHeight": 443,
+    "previewWidth": 303,
+    "previewHeight": 443,
+    "image": "assets/stickers/0001100-06.webp"
+  },
+  {
+    "id": "0001100-07",
+    "name": "Parasyte: The Maxim · Shinichi bajo la luna",
+    "composition": false,
+    "theme": "Parasyte: The Maxim",
+    "packCode": "0001100",
+    "category": "anime",
+    "tags": [
+      "Parasyte",
+      "Kiseijuu",
+      "anime",
+      "Shinichi bajo la luna"
+    ],
+    "aspectRatio": 0.7630922693266833,
+    "sourceWidth": 306,
+    "sourceHeight": 401,
+    "previewWidth": 306,
+    "previewHeight": 401,
+    "image": "assets/stickers/0001100-07.webp"
+  },
+  {
+    "id": "0001100-08",
+    "name": "Parasyte: The Maxim · Migi transformado",
+    "composition": false,
+    "theme": "Parasyte: The Maxim",
+    "packCode": "0001100",
+    "category": "anime",
+    "tags": [
+      "Parasyte",
+      "Kiseijuu",
+      "anime",
+      "Migi transformado"
+    ],
+    "aspectRatio": 0.8861788617886179,
+    "sourceWidth": 327,
+    "sourceHeight": 369,
+    "previewWidth": 327,
+    "previewHeight": 369,
+    "image": "assets/stickers/0001100-08.webp"
+  },
+  {
+    "id": "0001100-09",
+    "name": "Parasyte: The Maxim · Gotou",
+    "composition": false,
+    "theme": "Parasyte: The Maxim",
+    "packCode": "0001100",
+    "category": "anime",
+    "tags": [
+      "Parasyte",
+      "Kiseijuu",
+      "anime",
+      "Gotou"
+    ],
+    "aspectRatio": 0.7604938271604939,
+    "sourceWidth": 308,
+    "sourceHeight": 405,
+    "previewWidth": 308,
+    "previewHeight": 405,
+    "image": "assets/stickers/0001100-09.webp"
   }
 ]
