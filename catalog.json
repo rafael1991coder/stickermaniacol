@@ -2488,7 +2488,7 @@
     "tags": [
       "Manchester City v2"
     ],
-    "aspectRatio": 1.0,
+    "aspectRatio": 1,
     "sourceWidth": 708,
     "sourceHeight": 708,
     "previewWidth": 480,
@@ -9208,7 +9208,7 @@
     "tags": [
       "Motociclistas"
     ],
-    "aspectRatio": 1.0,
+    "aspectRatio": 1,
     "sourceWidth": 794,
     "sourceHeight": 794,
     "previewWidth": 480,
@@ -9704,7 +9704,7 @@
     "tags": [
       "Gamer"
     ],
-    "aspectRatio": 1.0,
+    "aspectRatio": 1,
     "sourceWidth": 540,
     "sourceHeight": 540,
     "previewWidth": 480,
@@ -13608,7 +13608,7 @@
     "tags": [
       "Astronomia y cosmos"
     ],
-    "aspectRatio": 2.0,
+    "aspectRatio": 2,
     "sourceWidth": 1364,
     "sourceHeight": 682,
     "previewWidth": 480,
@@ -15202,5 +15202,185 @@
     "previewWidth": 308,
     "previewHeight": 405,
     "image": "assets/stickers/0001100-09.webp"
+  },
+  {
+    "id": "0001101-01",
+    "name": "BT21 · Koya",
+    "composition": false,
+    "theme": "BT21 (BTS)",
+    "packCode": "0001101",
+    "category": "musica",
+    "tags": [
+      "BT21",
+      "BTS",
+      "K-pop",
+      "Koya"
+    ],
+    "aspectRatio": 1.0243243243243243,
+    "sourceWidth": 379,
+    "sourceHeight": 370,
+    "previewWidth": 379,
+    "previewHeight": 370,
+    "image": "assets/stickers/0001101-01.webp"
+  },
+  {
+    "id": "0001101-02",
+    "name": "BT21 · RJ",
+    "composition": false,
+    "theme": "BT21 (BTS)",
+    "packCode": "0001101",
+    "category": "musica",
+    "tags": [
+      "BT21",
+      "BTS",
+      "K-pop",
+      "RJ"
+    ],
+    "aspectRatio": 0.6077586206896551,
+    "sourceWidth": 282,
+    "sourceHeight": 464,
+    "previewWidth": 282,
+    "previewHeight": 464,
+    "image": "assets/stickers/0001101-02.webp"
+  },
+  {
+    "id": "0001101-03",
+    "name": "BT21 · Shooky",
+    "composition": false,
+    "theme": "BT21 (BTS)",
+    "packCode": "0001101",
+    "category": "musica",
+    "tags": [
+      "BT21",
+      "BTS",
+      "K-pop",
+      "Shooky"
+    ],
+    "aspectRatio": 1.1237113402061856,
+    "sourceWidth": 327,
+    "sourceHeight": 291,
+    "previewWidth": 327,
+    "previewHeight": 291,
+    "image": "assets/stickers/0001101-03.webp"
+  },
+  {
+    "id": "0001101-04",
+    "name": "BT21 · Mang",
+    "composition": false,
+    "theme": "BT21 (BTS)",
+    "packCode": "0001101",
+    "category": "musica",
+    "tags": [
+      "BT21",
+      "BTS",
+      "K-pop",
+      "Mang"
+    ],
+    "aspectRatio": 0.7608695652173914,
+    "sourceWidth": 315,
+    "sourceHeight": 414,
+    "previewWidth": 315,
+    "previewHeight": 414,
+    "image": "assets/stickers/0001101-04.webp"
+  },
+  {
+    "id": "0001101-05",
+    "name": "BT21 · Chimmy",
+    "composition": false,
+    "theme": "BT21 (BTS)",
+    "packCode": "0001101",
+    "category": "musica",
+    "tags": [
+      "BT21",
+      "BTS",
+      "K-pop",
+      "Chimmy"
+    ],
+    "aspectRatio": 0.85995085995086,
+    "sourceWidth": 350,
+    "sourceHeight": 407,
+    "previewWidth": 350,
+    "previewHeight": 407,
+    "image": "assets/stickers/0001101-05.webp"
+  },
+  {
+    "id": "0001101-06",
+    "name": "BT21 · Tata",
+    "composition": false,
+    "theme": "BT21 (BTS)",
+    "packCode": "0001101",
+    "category": "musica",
+    "tags": [
+      "BT21",
+      "BTS",
+      "K-pop",
+      "Tata"
+    ],
+    "aspectRatio": 0.8403755868544601,
+    "sourceWidth": 358,
+    "sourceHeight": 426,
+    "previewWidth": 358,
+    "previewHeight": 426,
+    "image": "assets/stickers/0001101-06.webp"
+  },
+  {
+    "id": "0001101-07",
+    "name": "BT21 · Cooky",
+    "composition": false,
+    "theme": "BT21 (BTS)",
+    "packCode": "0001101",
+    "category": "musica",
+    "tags": [
+      "BT21",
+      "BTS",
+      "K-pop",
+      "Cooky"
+    ],
+    "aspectRatio": 0.6096033402922756,
+    "sourceWidth": 292,
+    "sourceHeight": 479,
+    "previewWidth": 292,
+    "previewHeight": 479,
+    "image": "assets/stickers/0001101-07.webp"
+  },
+  {
+    "id": "0001101-08",
+    "name": "BT21 · Van",
+    "composition": false,
+    "theme": "BT21 (BTS)",
+    "packCode": "0001101",
+    "category": "musica",
+    "tags": [
+      "BT21",
+      "BTS",
+      "K-pop",
+      "Van"
+    ],
+    "aspectRatio": 0.6515837104072398,
+    "sourceWidth": 288,
+    "sourceHeight": 442,
+    "previewWidth": 288,
+    "previewHeight": 442,
+    "image": "assets/stickers/0001101-08.webp"
+  },
+  {
+    "id": "0001101-09",
+    "name": "BT21 · Todos los personajes (sticker grupal)",
+    "composition": false,
+    "theme": "BT21 (BTS)",
+    "packCode": "0001101",
+    "category": "musica",
+    "tags": [
+      "BT21",
+      "BTS",
+      "K-pop",
+      "Todos los personajes"
+    ],
+    "aspectRatio": 1.0483870967741935,
+    "sourceWidth": 455,
+    "sourceHeight": 434,
+    "previewWidth": 455,
+    "previewHeight": 434,
+    "image": "assets/stickers/0001101-09.webp"
   }
 ]
